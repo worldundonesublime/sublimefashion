@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sublime Fashion</title>
+
+<style>
+  #cartList {
+  list-style: none;
+  padding: 0;
+}
+
+#cartList li {
+  background: #1a1a1a;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+  .tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tags span {
+  background: #222;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+  /* HERO SECTION */
+.hero {
+  height: 90vh;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+    url("brand.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 20px;
+  padding: 20px 40px;
+  background: #111;
+  align-items: flex-start;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu {
+  display: none;
+  flex-direction: column;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.submenu button {
+  background: #222;
+  color: white;
+}
+
+.hero-overlay h1 {
+  font-size: 70px;
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+.hero-overlay p {
+  font-size: 20px;
+  margin-top: 10px;
+  color: #d4d4d4;
+}
+
+.hero-overlay button {
+  margin-top: 25px;
+  padding: 15px 35px;
+  background: white;
+  color: black;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.hero-overlay button:hover {
+  background: #d4d4d4;
+}
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b0b0b;
+  color: white;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #111;
+}
+
+/* PRODUCT GRID */
+/* MAIN LAYOUT */
+.main-layout {
+  display: flex;
+  align-items: flex-start;
+}
+.products {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 40px;
+}
+
+/* PRODUCT CARD */
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* PRODUCT IMAGE */
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card img:hover {
+  transform: scale(1.03);
+}
+.card img.tall-image {
+  height: 500px;
+}
+
+/* BUTTON */
+button {
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  background: white;
+  color: black;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: 0.3s;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: #d4d4d4;
+  transform: scale(1.03);
+}
+
+/* CART SECTION */
+.cart {
+  flex: 1;
+  max-width: 220px;
+  background: #111;
+  padding: 20px;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.checkout {
+  background: #25D366;
+  color: white;
+  padding: 12px;
+  display: inline-block;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+@media (max-width: 900px) {
+
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .cart {
+    max-width: 100%;
+    min-height: auto;
+    position: static;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+  <div class="hero-overlay">
+
+    <h1>SUBLIME FASHION</h1>
+
+    <p>Minimal. Modern. Premium.</p>
+
+    <button onclick="window.scrollTo(0,700)">
+      SHOP NOW
+    </button>
+
+  </div>
+
+</section>
+
+<!-- FILTERS -->
+<div class="filters">
+
+  <button onclick="displayProducts(products)">
+    All
+  </button>
+
+  <!-- SUMMER -->
+  <div class="filter-group">
+
+    <button onclick="toggleSubmenu('summerMenu')">
+      Summer
+    </button>
+
+    <div class="submenu" id="summerMenu">
+
+      <button onclick="filterProducts('Summer', 'Boys')">
+        Boys
+      </button>
+
+      <button onclick="filterProducts('Summer', 'Girls')">
+        Girls
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- WINTER -->
+  <div class="filter-group">
+
+    <button onclick="toggleSubmenu('winterMenu')">
+      Winter
+    </button>
+
+    <div class="submenu" id="winterMenu">
+
+      <button onclick="filterProducts('Winter', 'Boys')">
+        Boys
+      </button>
+
+      <button onclick="filterProducts('Winter', 'Girls')">
+        Girls
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- PRODUCTS -->
+  <div class="products" id="productGrid"></div>
+
+  <!-- CART -->
+  <div class="cart">
+
+    <h2>Your Cart</h2>
+
+    <div style="margin-bottom:20px;">
+      Items:
+      <span id="cartCount">0</span>
+    </div>
+
+    <ul id="cartList"></ul>
+<h3 id="cartTotal">
+  Total: ₨0
+</h3>
+    <div class="checkout" onclick="checkoutWhatsApp()">
+      Checkout on WhatsApp
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+let cart = [];
+
+/* =========================
+   PRODUCTS (PKR PRICES)
+========================= */
+let products = [
+ {
+  code: "KC(1)",
+  name: "Kids Clothes",
+  description: "In one design size 80,90,100,120 Imported stuff",
+  price: 1550,
+  image: "KC(1).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+  {
+     code: "KC(2)",
+  name: "Kids Clothes",
+  description: "Imported stuff size 80,90,100,120 in one design",
+  price: 1550,
+  image: "KC(2).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+  },
+  {
+  code: "KC(3)",
+  name: "Kids Clothes",
+  description: "In one design size 80,90,100,120 Imported stuff",
+  price: 950,
+  image: "KC(3).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+  },
+  {
+  code: "KC(4)",
+  name: "Kids Clothes",
+  description: "Sandu small size",
+  price: 950,
+  image: "KC(4).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(5)",
+  name: "Kids Clothes",
+  description: "Sandu small size",
+  price: 950,
+  image: "KC(5).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(6)",
+  name: "Kids Clothes",
+  description: "Summer stuff 1 ,1 left  large size. 2 sy 3 years Full selves", 
+  price: 850,
+  image: "KC(6).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(7)",
+  name: "Kids Clothes",
+  description: "large size", 
+  price: 550,
+  image: "KC(7).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(8)",
+  name: "Kids Clothes",
+  description: "------", 
+  price: 950,
+  image: "KC(8).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(9)",
+  name: "Kids Clothes",
+  description: "3 color available small size", 
+  price: 950,
+  image: "KC(9).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(10)",
+  name: "Kids Clothes",
+  description: "Only 1 left medium size. Summer stuf full sleeve", 
+  price: 950,
+  image: "KC(10).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(11)",
+  name: "Kids Clothes",
+  description: "Small size 3 color", 
+  price: 950,
+  image: "KC(11).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(12)",
+  name: "Kids Clothes",
+  description: "1 left in smal size and 1 left in mustred color", 
+  price: 950,
+  image: "KC(12).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(13)",
+  name: "Kids Clothes",
+  description: "Only 1 left medium size ", 
+  price: 750,
+  image: "KC(13).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(14)",
+  name: "Kids Clothes",
+  description: "16 size mean medium size one color. 2 left",
+  price: 650,
+  image: "KC(14).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(15)",
+  name: "Kids Clothes",
+  description: "20 to 24 white  cotton shirts",
+  price: 650,
+  image: "KC(15).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(16)",
+  name: "Kids Clothes",
+  description: "Size small or large 2 color",
+  price: 750,
+  images: [
+    "KC(16a).jpg",
+    "KC(16b).jpg",  
+  ],
+  season: "Summer",
+  gender: "Boys",
+
+ },
+ {
+  code: "KC(17)",
+  name: "Kids Clothes",
+  description: "Only 1 left large size",
+  price: 950,
+  image: "KC(17).jpg",
+  tall: true,
+
+  season: "Summer",
+  gender: "Boys",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(18)",
+  name: "Kids Clothes",
+  description: "Large size mustered color left 1 ",
+  price: 950,
+  image: "KC(18).jpg",
+  tall: true,
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(19)",
+  name: "Kids Clothes",
+  description: " size 2 ,3 Color 3",
+  price: 350,
+  image: "KC(19).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(20)",
+  name: "Small size 3 color",
+  description: "",
+  price: 1050,
+  image: "KC(20).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(21)",
+  name: "Kids Clothes",
+  description: "Full selves summer stuffSmall size",
+  price: 650,
+  image: "KC(21).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(22)",
+  name: "Kids Clothes",
+  description: "Full selves summer stuffMedium size brown color only",
+  price: 650,
+  image: "KC(22).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(23)",
+  name: "Kids Clothes",
+  description: "3 months grey base neck base k trouser",
+  price: 650,
+  image: "KC(23).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(24)",
+  name: "Kids Clothes",
+  description: "3 month",
+  price: 350,
+  image: "KC(24).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(25)",
+  name: "kids Clothes",
+  description: "Large size 2 colors fully selves",
+  price: 650,
+  image: "KC(25).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "GC(26)",
+  name: "Girls Clothes",
+  description: "Girls 28 size with tights",
+  price: 1350,
+  image: "GC(26).jpg",
+
+  season: "Summer",
+  gender: "Girls",
+ },
+ {
+  code: "KC(27)",
+  name: "Kids Clothes",
+  description: "Both seasons  last pec available 120siEz",
+  price: 1850,
+  image: "KC(27).jpg",
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(28)",
+  name: "Kids Clothes",
+  description: "16,20,24 ,26 size red color available",
+  price: 750,
+  images: [
+    "KC(28a).jpg",
+    "KC(28b).jpg"
+  ],
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(29)",
+  name: "Kids Clothes",
+  description: "1 years",
+  price: 950,
+  image: "KC(29).jpg",
+  tall: true,
+
+  season: "Summer",
+  gender: "Boys",
+  },
+ {
+  code: "KC(30)",
+  name: "Kids Clothes",
+  description: "Size 24 ,28 suit  available full selves both seasons use ",
+  price: 1550,
+  images: [
+    "KC(30a).jpg",
+    "KC(30b).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Girls",
+ },
+ {
+  code: "KC(31)",
+  name: "Kids Clothes",
+  description: "1 sy 3 years girls available dummry  dress ",
+  price: 1150,
+  images: [
+    "KC(31a).jpg",
+    "KC(31b).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Girls",
+ },
+ {
+  code: "KC(32)",
+  name: "Kids Clothes",
+  description: "2 colors available size 1,2 3 to 6 month ", 
+  price: 950,
+  image: ["KC(32).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(33)",
+  name: "Kids Clothes",
+  description: "1 size only one color left in peach 3, 4 month ", 
+  price: 950,
+  image: ["KC(33).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(34)",
+  name: "Kids Clothes",
+  description: "Zero size ,2 colors", 
+  price: 950,
+  image: ["KC(34).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(35)",
+  name: "Kids Clothes",
+  description: "3 to 5  months only 1 left this design", 
+  price: 750,
+  image: [
+    "KC(35).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(36)",
+  name: "Kids Clothes",
+  description: "18 size blue 2 to 3 years,16 size mustered and blue ,1 ½ to 2 years,14 size mustered and blue ,8 to 10 month",
+  price: 850,
+  image: ["KC(36).jpg"],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(37)",
+  name: "Kids Clothes",
+  description: "Soft cotton shirts 2 color 20,22,24",
+  price: 650,
+  images: [
+    "KC(37a).jpg",
+    "KC(37b).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(38)",
+  name: "Kids Clothes",
+  description: "cotton shirt size 24",
+  price: 550,
+  image: ["KC(38).jpg"],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(39)",
+  name: "Kids Clothes",
+  description: "Kurta 1 year",
+  price: 550,
+  image: ["KC(39).jpg"],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(40)",
+  name: "Kids Clothes",
+  description: "Cotton shirt 22 size available",
+  price: 550,
+  image: ["KC(40).jpg"],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(41)",
+  name: "Kids Clothes",
+  description: "3 to 6 months cotton",
+  price: 550,
+  images: ["KC(41a).jpg",
+          "KC(41b).jpg",
+  ],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(42)",
+  name: "Kids Clothes",
+  description: "16,22,26 size available. This color",
+  price: 750,
+  image: ["KC(42).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(43)",
+  name: "Kids Clothes",
+  description: "18 to 26 size",
+  price: 550,
+  image: ["KC(43).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(44)",
+  name: "Kids Clothes",
+  description: "Cotton short size 22 ",
+  price: 550,
+  image: ["KC(44).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(45)",
+  name: "Kids Clothes",
+  description: "Cotton short size 22 ",
+  price: 550,
+  image: ["KC(45).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(46)",
+  name: "Kids Clothes",
+  description: "cotton ",
+  price: 750,
+  images: [
+    "KC(46a).jpg",
+    "KC(46b).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(47)",
+  name: "Kids Clothes",
+  description: "20.size only one left this design",
+  price: 750,
+  images: ["KC(47).jpg",
+    "KC(47b).jpg"
+  ],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(48)",
+  name: "Kids Clothes",
+  description: "20 ,22 ,24 size",
+  price: 750,
+  images: ["KC(48a).jpg",
+          "KC(48b).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(49)",
+  name: "Kids Clothes",
+  description: "22 size available only",
+  price: 750,
+  images: ["KC(49a).jpg",
+          "KC(49b).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(50)",
+  name: "Kids Clothes",
+  description: "3 sy 4 years boys only one left",
+  price: 750,
+  images: ["KC(50a).jpg",
+          "KC(50b).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(51)",
+  name: "Kids Clothes",
+  description: "Jeans shirt size 26",
+  price: 650,
+  images: ["KC(51a).jpg",
+          "KC(51b).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(52)",
+  name: "Kids Clothes",
+  description: "For 11 to 12   years  boy Full selves cotton ",
+  price: 1000,
+  images: ["KC(52a).jpg",
+          "KC(52b).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(53)",
+  name: "Kids Clothes",
+  description: "",
+  price: 750,
+  image: ["KC(53).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ },
+ {
+  code: "KC(54)",
+  name: "Kids Clothes",
+  description: "4 sy 5 years boys",
+  price: 750,
+  image: ["KC(54).jpg",],
+
+  season: "Summer",
+  gender: "Boys",
+ }
+ 
+];
+
+/* =========================
+   DISPLAY PRODUCTS
+========================= */
+
+let grid = document.getElementById("productGrid");
+
+function displayProducts(productArray) {
+
+  grid.innerHTML = "";
+
+  productArray.forEach(product => {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+      ${
+        product.images
+          ? product.images.map(img => `
+              <img
+                src="${img}"
+                alt="${product.name}"
+                class="${product.tall ? 'tall-image' : ''}"
+              >
+            `).join("")
+          : `
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="${product.tall ? 'tall-image' : ''}"
+              >
+            `
+      }
+      <div class="tags">
+  <span>${product.season}</span>
+  <span>${product.gender}</span>
+</div>
+      <h3>${product.name}</h3>
+
+      <p>${product.description}</p>
+
+      <p>₨ ${product.price}</p>
+
+      <button onclick="addToCart('${product.code}', '${product.name}', ${product.price})">
+        Add to Cart
+      </button>
+
+    `;
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+/* SHOW ALL PRODUCTS FIRST */
+displayProducts(products);
+
+/* FILTER PRODUCTS */
+function filterProducts(season, gender) {
+
+  let filtered = products.filter(product =>
+    product.season === season &&
+    product.gender === gender
+  );
+
+  displayProducts(filtered);
+
+}
+
+/* OPEN/CLOSE SUBMENUS */
+function toggleSubmenu(menuId) {
+
+  let menu = document.getElementById(menuId);
+
+  if (menu.style.display === "flex") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "flex";
+  }
+
+}
+/* =========================
+   ADD TO CART
+========================= */
+function addToCart(code, name, price) {
+
+  cart.push({ code, name, price });
+
+  document.getElementById("cartCount").innerText = cart.length;
+
+  renderCart();
+
+}
+
+/* =========================
+   RENDER CART
+========================= */
+function renderCart() {
+
+  let cartList = document.getElementById("cartList");
+  cartList.innerHTML = "";
+
+  let total = 0; // 👈 ADD THIS
+
+  cart.forEach((item, index) => {
+
+    total += item.price; // 👈 ADD THIS
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+      ${item.name} - ₨${item.price}
+      <button onclick="removeFromCart(${index})" style="margin-left:10px;">
+        Remove
+      </button>
+    `;
+
+    cartList.appendChild(li);
+  });
+
+  // 👇 ADD THIS BELOW LOOP
+  document.getElementById("cartTotal").innerText =
+    "Total: ₨" + total;
+}
+
+/* =========================
+   REMOVE FROM CART
+========================= */
+function removeFromCart(index) {
+
+  cart.splice(index, 1);
+
+  document.getElementById("cartCount").innerText = cart.length;
+
+  renderCart();
+
+}
+/* =========================
+   WHATSAPP CHECKOUT
+========================= */
+function checkoutWhatsApp() {
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  let message = "Hello Sublime Fashion, I want to order:\n\n";
+  let total = 0;
+
+  cart.forEach(item => {
+    message += "- " + item.name + " | Code: " + item.code + " | Rs " + item.price + "\n";
+    total += item.price;
+  });
+
+  message += "\nTotal: Rs " + total;
+
+  let phone = "9203315977898";
+
+  let url =
+    "https://wa.me/" +
+    phone +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
